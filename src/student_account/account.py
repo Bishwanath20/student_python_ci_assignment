@@ -67,4 +67,3 @@ class BankAccount:
     def _validate_amount(self, amount: float) -> None:
         if amount <= 0:
             raise ValueError("Amount must be greater than zero.")
-"""remove which are unnecessary student_account.egg-info, student_account, coverage.xml"""

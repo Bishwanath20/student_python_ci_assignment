@@ -4,19 +4,23 @@ from src.student_account.account import BankAccount
 
 # --- Initialization Tests ---
 
+
 def test_valid_initialization():
     account = BankAccount("Alice", 100.0)
     assert account.owner == "Alice"
     assert account.balance == 100.0
     assert account.transaction_count == 0
 
+
 def test_initialization_default_balance():
     account = BankAccount("Bob")
     assert account.balance == 0.0
 
+
 def test_initialization_empty_owner():
     with pytest.raises(ValueError, match="Owner name cannot be empty."):
         BankAccount("   ")
+
 
 def test_initialization_negative_balance():
     with pytest.raises(ValueError, match="Opening balance cannot be negative."):
@@ -25,12 +29,14 @@ def test_initialization_negative_balance():
 
 # --- Deposit Tests ---
 
+
 def test_valid_deposit():
     account = BankAccount("Alice", 50.0)
     new_balance = account.deposit(25.0)
     assert new_balance == 75.0
     assert account.balance == 75.0
     assert account.transaction_count == 1
+
 
 def test_invalid_deposit_amount():
     account = BankAccount("Alice", 50.0)
@@ -40,12 +46,14 @@ def test_invalid_deposit_amount():
 
 # --- Withdrawal Tests ---
 
+
 def test_valid_withdrawal():
     account = BankAccount("Alice", 100.0)
     new_balance = account.withdraw(40.0)
     assert new_balance == 60.0
     assert account.balance == 60.0
     assert account.transaction_count == 1
+
 
 def test_withdrawal_insufficient_funds():
     account = BankAccount("Alice", 50.0)
@@ -54,6 +62,7 @@ def test_withdrawal_insufficient_funds():
 
 
 # --- Transfer Tests ---
+
 
 def test_valid_transfer():
     sender = BankAccount("Sender", 100.0)
@@ -67,6 +76,7 @@ def test_valid_transfer():
     assert sender.transaction_count == 1
     assert receiver.transaction_count == 1
 
+
 def test_transfer_invalid_target_type():
     sender = BankAccount("Sender", 100.0)
     with pytest.raises(TypeError, match="Target must be a BankAccount."):
@@ -74,6 +84,7 @@ def test_transfer_invalid_target_type():
 
 
 # --- Monthly Interest Tests ---
+
 
 def test_valid_monthly_interest():
     account = BankAccount("Alice", 1200.0)
@@ -83,6 +94,7 @@ def test_valid_monthly_interest():
     assert account.balance == 1212.0
     assert account.transaction_count == 1
 
+
 def test_invalid_interest_rate():
     account = BankAccount("Alice", 100.0)
     with pytest.raises(ValueError, match="Annual rate cannot be negative."):
@@ -91,10 +103,14 @@ def test_invalid_interest_rate():
 
 # --- Statement Tests ---
 
+
 def test_statement_no_transactions():
     account = BankAccount("Alice", 100.0)
-    expected_statement = "Owner: Alice\nBalance: 100.00\nTransactions: 0\nNo transactions."
+    expected_statement = (
+        "Owner: Alice\nBalance: 100.00\nTransactions: 0\nNo transactions."
+    )
     assert account.statement() == expected_statement
+
 
 def test_statement_with_transactions():
     account = BankAccount("Bob", 100.0)
